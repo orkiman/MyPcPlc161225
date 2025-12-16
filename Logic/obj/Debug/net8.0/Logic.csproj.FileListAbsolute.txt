@@ -1,0 +1,5 @@
+C:\or\vscodeProjects\MyPcPlc\Logic\obj\Debug\net8.0\Logic.csproj.AssemblyReference.cache
+C:\or\vscodeProjects\MyPcPlc\Logic\obj\Debug\net8.0\Logic.GeneratedMSBuildEditorConfig.editorconfig
+C:\or\vscodeProjects\MyPcPlc\Logic\obj\Debug\net8.0\Logic.AssemblyInfoInputs.cache
+C:\or\vscodeProjects\MyPcPlc\Logic\obj\Debug\net8.0\Logic.AssemblyInfo.cs
+C:\or\vscodeProjects\MyPcPlc\Logic\obj\Debug\net8.0\Logic.csproj.CoreCompileInputs.cache

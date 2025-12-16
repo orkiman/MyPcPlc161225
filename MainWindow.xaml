@@ -1,0 +1,122 @@
+<Window x:Class="MyPcPlc.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="PC-Based PLC Control" Height="600" Width="800">
+    <Grid>
+        <TabControl>
+            <!-- Process Tab: Live Logs -->
+            <TabItem Header="Process">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Live Machine Logs" FontWeight="Bold" Margin="10"/>
+                    <!-- Updated Binding path to LogStore.LogEntries -->
+                    <ListBox Grid.Row="1" x:Name="LogListBox" Margin="10"
+                             ItemsSource="{Binding LogStore.LogEntries}"
+                             FontFamily="Consolas" FontSize="12"/>
+                </Grid>
+            </TabItem>
+
+            <!-- I/O Visualization Tab -->
+            <TabItem Header="I/O Visualization">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Digital Inputs (Read Only)" FontWeight="Bold" Margin="5"/>
+                    
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding Inputs}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="8"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding Color}" Margin="5" CornerRadius="3" ToolTip="{Binding Name}">
+                                    <TextBlock Text="{Binding Index}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Grid.Row="2" Text="Digital Outputs (Click to Toggle)" FontWeight="Bold" Margin="5,20,5,5"/>
+
+                    <ItemsControl Grid.Row="3" ItemsSource="{Binding Outputs}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="8"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Command="{Binding ToggleCommand}" Margin="5" Background="Transparent" BorderThickness="0">
+                                    <Border Background="{Binding Color}" Width="80" Height="40" CornerRadius="3" ToolTip="{Binding Name}">
+                                        <TextBlock Text="{Binding Index}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"/>
+                                    </Border>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </TabItem>
+
+            <!-- Configuration Tab -->
+            <TabItem Header="Configuration">
+                <Grid Margin="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="RS232 Settings" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="COM Port:"/>
+                        <ComboBox ItemsSource="{Binding AvailableComPorts}" SelectedItem="{Binding Settings.ComPort}" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="Baud Rate:"/>
+                        <TextBox Text="{Binding Settings.BaudRate}" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="Data Bits:"/>
+                        <TextBox Text="{Binding Settings.DataBits}" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="Parity:"/>
+                        <ComboBox ItemsSource="{Binding ParityOptions}" SelectedItem="{Binding Settings.Parity}" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="Stop Bits:"/>
+                        <ComboBox ItemsSource="{Binding StopBitsOptions}" SelectedItem="{Binding Settings.StopBits}" Margin="0,0,0,10"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="Protocol &amp; Network" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="STX (Hex):"/>
+                        <TextBox Text="{Binding Settings.Stx}" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="ETX (Hex):"/>
+                        <TextBox Text="{Binding Settings.Etx}" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="IP Address:"/>
+                        <TextBox Text="{Binding Settings.IpAddress}" Margin="0,0,0,10"/>
+
+                        <Button Content="Save &amp; Connect" Command="{Binding SaveSettingsCommand}" Height="30" Margin="0,10,0,20"/>
+
+                        <TextBlock Text="Test Communication" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBox Text="{Binding TestMessage}" Margin="0,0,0,5"/>
+                        <Button Content="Send Test Message" Command="{Binding TestSendCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

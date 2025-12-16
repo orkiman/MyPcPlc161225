@@ -1,0 +1,37 @@
+Act as a Senior Industrial Automation Architect and C# Developer. I need you to generate a .NET 10 (or latest) / C# project structure for a PC-based PLC application, optimized for VS Code.
+Development Environment:
+IDE: VS Code (using .NET CLI).
+UI Framework: WPF (Windows Presentation Foundation).
+Hardware: Advantech PCIE-1730H (Digital I/O).
+Core Architecture Requirements:
+Clean Architecture: Divide the solution into:
+/Core (Interfaces, Models, Enums).
+/Infrastructure (Drivers for I/O, Serial, Ethernet, FileSystem, Logging).
+/Logic (The machine-specific business logic).
+/UI (The WPF frontend).
+Dependency Injection: Use Microsoft.Extensions.DependencyInjection to manage services.
+Mocking First: Every hardware interface must have a Simulated version and a Real version. Set "Simulated" as the default in startup.
+Specific Hardware & Services to Implement:
+Logging (ILogger):
+Implement Serilog (or NLog).
+Configure it to write to two sinks:
+Rolling File: A daily text file (e.g., logs/log-20241214.txt) so data is preserved after crashes.
+UI Sink: A custom target that pushes log messages to the WPF Process Tab (ListBox).
+Digital I/O (IDigitalIoController):
+Real: Implementation for Advantech Automation.BDaq (PCIE-1730H). Use Event-Driven Interrupts (not polling) for the 16 Inputs.
+Features: Include a generic software debounce method (bool InputHeld(int channel, int ms)).
+Communications (ICommsManager):
+Create a skeleton for RS232 (using System.IO.Ports) and TCP/IP Client (using System.Net.Sockets).
+Include methods like Connect(), Send(string message), and an event OnDataReceived.
+File Processing:
+A service that loads a CSV file into memory (HashSet<string>) for nanosecond-speed lookups.
+Business Logic (The "Sandbox"):
+Create a distinct class MachineController.cs. This should be the only place where specific machine sequences (e.g., "If Input 1 is true, Scan Barcode") are written. It should receive the I/O, Comms, and Logger services via constructor injection.
+GUI (WPF XAML) - Tabs:
+Configuration Tab: Settings for COM Port names, IP Addresses, File Paths, and I/O Naming. Save these to a settings.json.
+I/O Visualization Tab: 16 Red/Green rectangles for inputs/outputs. Allow clicking outputs to toggle them (Override mode).
+Process Tab: A main run screen showing the live Log ListBox and current machine state.
+Output:
+Provide the CLI commands to create the solution and projects.
+Provide the .csproj file content showing how to reference the local Automation.BDaq.dll from a /libs folder.
+Provide the code for IDigitalIoController, SimulatedIoController, and the MachineController skeleton.

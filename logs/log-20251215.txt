@@ -1,0 +1,16 @@
+2025-12-15 13:56:05.922 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-15 13:56:05.985 +02:00 [INF] Hosting environment: Production
+2025-12-15 13:56:05.987 +02:00 [INF] Content root path: C:\or\vscodeProjects\MyPcPlc
+2025-12-15 13:56:06.828 +02:00 [INF] Machine Controller Started
+2025-12-15 13:58:52.083 +02:00 [INF] Application is shutting down...
+2025-12-15 14:00:25.477 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-15 14:00:25.551 +02:00 [INF] Hosting environment: Production
+2025-12-15 14:00:25.552 +02:00 [INF] Content root path: C:\or\vscodeProjects\MyPcPlc
+2025-12-15 14:00:26.400 +02:00 [INF] Machine Controller Started
+2025-12-15 14:03:27.682 +02:00 [INF] Application is shutting down...
+2025-12-15 15:51:36.805 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-15 15:51:36.862 +02:00 [INF] Hosting environment: Production
+2025-12-15 15:51:36.863 +02:00 [INF] Content root path: C:\or\vscodeProjects\MyPcPlc
+2025-12-15 15:54:51.948 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-15 15:54:52.001 +02:00 [INF] Hosting environment: Production
+2025-12-15 15:54:52.002 +02:00 [INF] Content root path: C:\or\vscodeProjects\MyPcPlc
